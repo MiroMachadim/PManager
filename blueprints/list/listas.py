@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template, request, jsonify
 from flask_login import login_required
 from service.sender_service import adquirir_cpf
 
@@ -19,7 +19,12 @@ def list_ocorrencia():
 
     ocorrencias = ls.pedir_ocorrencias(cpf=filtro_cpf,crime=filtro_nome,data=filtro_data)
 
-    return render_template('listar_ocorrencias.html', ocorrencias=ocorrencias)
+    return jsonify({
+        "ocorrencias": [
+            x for x in ocorrencias
+        ]
+    })
+    #return render_template('listar_ocorrencias.html', ocorrencias=ocorrencias)
 
 @lista_bp.route('/list_fichas', methods=['GET','POST'])
 @login_required
@@ -30,7 +35,12 @@ def list_fichas():
     filtro_nome = request.args.get('nome')
     fichas = ls.listar_fichas(cpf=filtro_cpf_limpo,nome=filtro_nome)
 
-    print(filtro_cpf,filtro_nome)
+    return jsonify({
+        "fichas": [
+            x for x in fichas
+        ]
+    })
 
 
-    return render_template('listar_ficha_criminal.html', individuos=fichas)
+
+    #return render_template('listar_ficha_criminal.html', individuos=fichas)

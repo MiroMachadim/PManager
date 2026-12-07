@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, url_for, redirect, flash
+from flask import Blueprint, render_template, request, url_for, redirect, flash, jsonify
 import service.list_service as listar
 from service.sender_service import adquirir_cpf
 from blueprints.hubs.hubs import ocorrencias
@@ -10,7 +10,18 @@ def ficha(cpf):
     cpf_limpo = adquirir_cpf(cpf)
     pessoa = listar.pedir_pessoa(cpf_limpo)
     if not pessoa:
-        flash("Pessoa não existente no sistema")
-        return redirect(url_for("listas.list_fichas"))
+        return jsonify({"erro": "pessoa não encontrada"})
+        #return redirect(url_for("listas.list_fichas"))
     boletins = listar.pedir_ocorrencia_ficha(cpf_limpo)
-    return render_template("ficha_criminal.html", pessoa=pessoa, ocorrencias=boletins)
+    return jsonify({
+        "pessoa": {
+            "cpf": pessoa.cpf,
+            "nome": pessoa.nome,
+            "sexo": pessoa.sexo,
+            "data_nasc": pessoa.data_nascimento
+        },
+        "ocorrencias": [
+            x for x in boletins
+        ]
+    })
+    #return render_template("ficha_criminal.html", pessoa=pessoa, ocorrencias=boletins)

@@ -4,6 +4,8 @@ import dotenv
 from ext import login_manager
 from db_instance import db
 from flask_bcrypt import Bcrypt
+from flask import jsonify
+from werkzeug.exceptions import HTTPException
 
 dotenv.load_dotenv()
 
@@ -22,6 +24,20 @@ app.config["UPLOAD_EXTENSIONS"] = ALLOWED_EXTENSIONS
 bcrypt = Bcrypt(app)
 login_manager.init_app(app)
 db.init_app(app)
+
+
+def registrar_erros(app):
+
+    @app.errorhandler(HTTPException)
+    def tratar_erro(e):
+        return jsonify({
+            "erro": e.description,
+            "status": e.code
+        }), e.code
+
+    @app.errorhandler(Exception)
+    def tratar_excecao(e):
+        return jsonify({"erro": "Erro interno", "status": 500}), 500
 
 
 with app.app_context():
