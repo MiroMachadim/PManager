@@ -4,7 +4,7 @@ import service.user_service as su
 
 login_bp = Blueprint('login', __name__)
 
-@login_bp.route('/login', methods=['POST'])
+@login_bp.route('/api/login', methods=['POST'])
 def login():
     #dados: cpf, senha
    dados = request.get_json()
