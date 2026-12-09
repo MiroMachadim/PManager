@@ -6,10 +6,22 @@ from db_instance import db
 from flask_bcrypt import Bcrypt
 from flask import jsonify
 from werkzeug.exceptions import HTTPException
+from flask_cors import CORS
 
 dotenv.load_dotenv()
 
 app = flask.Flask(__name__)
+
+CORS(app,
+     resources={
+         r"/api/*": {
+             "origins": "caminho",
+             "methods": ["GET", "POST", "PUT", "PATCH"],
+             "supports_credentials": True,
+             "allow_headers": ["Content-Type", "Authorization"],
+         }
+     },
+)
 
 ALLOWED_EXTENSIONS = {"pdf", "docx"}
 UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER")
