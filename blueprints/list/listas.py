@@ -21,7 +21,7 @@ def list_ocorrencia():
 
     return jsonify({
         "ocorrencias": [
-            x for x in ocorrencias
+            {x.id,x.created_at,x.updated_at,x.created_by,x.updated_by,x.tipo_id,x.cpf_vitima,x.cidade,x.conteudo,x.estado_id} for x in ocorrencias
         ]
     })
     #return render_template('listar_ocorrencias.html', ocorrencias=ocorrencias)
@@ -37,7 +37,7 @@ def list_fichas():
 
     return jsonify({
         "fichas": [
-            x for x in fichas
+            {x.id,x.nome,x.cpf,x.data_nascimento} for x in fichas
         ]
     })
 
