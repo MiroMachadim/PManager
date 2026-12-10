@@ -41,10 +41,10 @@ def cad_policial():
 
     return jsonify({
         "cargos":[
-            x for x in cb.listar(Cargo)
+            {x.id,x.nome,x.posicao} for x in cb.listar(Cargo)
         ],
         "cidades":[
-            x for x in cb.listar(Zona)
+            {x.id,x.nome} for x in cb.listar(Zona)
         ]
     })
     #return render_template(
@@ -66,7 +66,7 @@ def list_perfis():
 
     return jsonify({
         "policiais": [
-            x for x in policiais
+            {x.id,x.cpf,x.cidade,x.cargo_id} for x in policiais
         ]
     })
     #return render_template("listar_perfis.html", policiais=policiais)
@@ -93,7 +93,10 @@ def upd_policial(id):
         policial = su.iniciar_edicao(id)
 
         if policial:
-            return jsonify(policial)
+            return jsonify({"id":policial.id,
+                           "admin":policial.admin,
+                           "cidade":policial.cidade,
+                           "cargo":policial.cargo})
             return render_template("editar_policial.html", policial=policial)
         else:
             abort(404)
@@ -126,8 +129,8 @@ def upd_parametros():
     cargos_db = cb.listar(Cargo)
 
     return jsonify({
-        "tipos_crime": tipos_crime_db,
-        "lista_status": status_db,
-        "cargos": cargos_db
+        "tipos_crime": [{x.id,x.nome} for x in tipos_crime_db],
+        "lista_status": [{x.id,x.nome} for x in status_db],
+        "cargos": [{x.id,x.nome} for x in cargos_db]
     })
     #return render_template("editar_parametros.html", tipos_crime=tipos_crime_db, lista_status=status_db,cargos=cargos_db)
