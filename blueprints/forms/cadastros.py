@@ -43,10 +43,10 @@ def cad_ocorrencia():
     #return render_template("cadastrar_ocorrencia.html", tipos=be.listar_tipo(), status_list=be.listar_Estado())
     return jsonify({
         "tipos": [
-            x for x in be.listar_tipo()
+            {"id": x.id, "nome": x.nome} for x in be.listar_tipo()
         ],
         "status_list": [
-            x for x in be.listar_Estado()
+            {"id": x.id, "nome": x.nome} for x in be.listar_Estado()
         ]
     })
 
