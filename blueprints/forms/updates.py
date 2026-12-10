@@ -38,10 +38,10 @@ def upd_ocorrencia(id):
     return jsonify({
         "ocorrencia": ocorrencia,
         "tipos": [
-            x for x in be.listar_tipo()
+            [{x.id,x.nome}] for x in be.listar_tipo()
         ],
         "status_list": [
-            x for x in be.listar_Estado()
+            [{x.id,x.nome}] for x in be.listar_Estado()
         ]
     })
     #return render_template('editar_ocorrencia.html', ocorrencia=ocorrencia, tipos=be.listar_tipo(), status_list=be.listar_Estado())
