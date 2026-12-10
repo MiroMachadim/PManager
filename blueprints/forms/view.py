@@ -21,7 +21,7 @@ def ficha(cpf):
             "data_nasc": pessoa.data_nascimento
         },
         "ocorrencias": [
-            x for x in boletins
+            {x.id,x.created_at,x.cidade,x.conteudo,x.estado_id,x.cpf_vitima} for x in boletins
         ]
     })
     #return render_template("ficha_criminal.html", pessoa=pessoa, ocorrencias=boletins)
