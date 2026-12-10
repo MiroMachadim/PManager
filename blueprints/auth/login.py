@@ -34,7 +34,7 @@ def login():
        return jsonify({"erro": "credenciais invalidas"}), 401
        #return redirect(url_for("login.login"))
 
-@login_bp.route('/logout', methods=["POST"])
+@login_bp.route('/api//logout', methods=["POST"])
 def logout():
     logout_user()
     return ""

@@ -3,7 +3,7 @@ from flask_login import current_user, login_required
 import service.sender_service as sender
 import reposit.busca_banco as be
 
-cadastro_bp = Blueprint('cadastro', __name__)
+cadastro_bp = Blueprint('cadastro', __name__, url_prefix='/api')
 
 @cadastro_bp.route('/cad_ocorrencia', methods=['GET','POST'])
 @login_required

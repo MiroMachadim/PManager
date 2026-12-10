@@ -8,7 +8,7 @@ from model.Cargo import Cargo
 from model.Estado import Estado
 from model.Zona import Zona
 
-admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
+admin_bp = Blueprint('admin', __name__, url_prefix='/api/admin')
 
 #@admin_bp.route('/')
 #@admin_required

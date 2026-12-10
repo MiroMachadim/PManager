@@ -3,7 +3,7 @@ import service.list_service as listar
 from service.sender_service import adquirir_cpf
 from blueprints.hubs.hubs import ocorrencias
 
-view_bp = Blueprint('view', __name__)
+view_bp = Blueprint('view', __name__, url_prefix='/api')
 
 @view_bp.route('/view/<cpf>', methods=['GET','POST'])
 def ficha(cpf):

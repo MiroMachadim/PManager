@@ -4,7 +4,7 @@ from service.sender_service import adquirir_cpf
 
 import service.list_service as ls
 
-lista_bp = Blueprint('lista', __name__)
+lista_bp = Blueprint('lista', __name__, url_prefix='/api')
 
 @lista_bp.route('/list_ocorrencia', methods=['GET','POST'])
 @login_required

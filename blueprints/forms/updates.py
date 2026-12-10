@@ -4,7 +4,7 @@ from service.list_service import pedir_ocorrencias
 from service.sender_service import atualizar_ocorrencia
 import reposit.busca_banco as be
 
-update_bp = Blueprint('update', __name__)
+update_bp = Blueprint('update', __name__, url_prefix='/api')
 
 @update_bp.route('/upd_ocorrencia/<int:id>', methods=['GET','PUT'])
 @login_required

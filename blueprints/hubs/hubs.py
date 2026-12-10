@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for
 from flask_login import login_required, current_user
 
-hub_bp = Blueprint('hub', __name__)
+hub_bp = Blueprint('hub', __name__, url_prefix='/api')
 
 @hub_bp.route('/')
 @login_required
