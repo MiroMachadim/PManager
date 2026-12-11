@@ -55,9 +55,9 @@ def cad_ocorrencia():
 def cad_falta():
     #if request.method == 'POST':
     dados = dict()
-    #dados["data_inicio"] = request.form.get("data_inicio")
-    #dados["data_fim"] = request.form.get("data_fim")
-    #dados["arquivo_falta"] = request.files.get("arquivo_comprovante")
+    dados["data_inicio"] = request.form.get("data_inicio")
+    dados["data_fim"] = request.form.get("data_fim")
+    dados["arquivo_falta"] = request.files.get("arquivo_comprovante")
     dados["policial_id"] = current_user.id
     if sender.enviar_falta(dados):
         return jsonify({"sucess": True})

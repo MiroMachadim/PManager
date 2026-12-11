@@ -40,11 +40,11 @@ def cad_policial():
         return jsonify({"sucesso": sucesso})
 
     return jsonify({
-        "cargos":[
-            {x.id,x.nome,x.posicao} for x in cb.listar(Cargo)
+        "cargos": [
+            {"id": x.id, "nome": x.nome, "posicao": x.posicao} for x in cb.listar(Cargo)
         ],
-        "cidades":[
-            {x.id,x.nome} for x in cb.listar(Zona)
+        "cidades": [
+            {"id": x.id, "nome": x.nome} for x in cb.listar(Zona)
         ]
     })
     #return render_template(
@@ -53,84 +53,80 @@ def cad_policial():
     #    cidades=cb.listar(Zona),
     #    erro=None,
     #)
-@admin_bp.route('/list_perfis', methods=['GET','POST'])
+
+@admin_bp.route('/list_perfis', methods=['GET'])
 @admin_required
 def list_perfis():
     filtro_cpf = request.args.get('cpf')
     filtro_nome = request.args.get('nome')
     filtro_cidade = request.args.get('cidade')
 
-    print(filtro_cpf, filtro_nome, filtro_cidade)
-
-    policiais = su.listar_policial(filtro_cpf,filtro_nome,filtro_cidade)
+    policiais = su.listar_policial(filtro_cpf, filtro_nome, filtro_cidade)
 
     return jsonify({
         "policiais": [
-            {x.id,x.cpf,x.cidade,x.cargo_id} for x in policiais
+            {
+                "id": x.id,
+                "nome_completo": x.pessoa.nome,
+                "cpf": x.cpf,
+                "cargo": x.cargo,
+                "zona": x.cidade
+            }
+            for x in policiais
         ]
     })
     #return render_template("listar_perfis.html", policiais=policiais)
 
-@admin_bp.route('/upd_policial/<int:id>', methods=['GET','PUT'])
+@admin_bp.route('/upd_policial/<int:id>', methods=['GET', 'PUT'])
 @admin_required
 def upd_policial(id):
-
-
     if request.method == 'PUT':
-        dados = request.get_json()
+        dados = request.get_json() or {}
         dados["id"] = id
-        #dados["cargo"] = request.form.get("cargo")
-        #dados["senha"] = request.form.get("senha")
-        #dados["cidade"] = request.form.get("cidade")
         status = su.atualizar_oficial(dados)
-        if status:
-            sucesso = True
-        else:
-            sucesso = False
+        return jsonify({"sucesso": bool(status)})
 
-        return jsonify({"sucesso": sucesso})
-    else:
-        policial = su.iniciar_edicao(id)
+    policial = su.iniciar_edicao(id)
 
-        if policial:
-            return jsonify({"id":policial.id,
-                           "admin":policial.admin,
-                           "cidade":policial.cidade,
-                           "cargo":policial.cargo})
-            return render_template("editar_policial.html", policial=policial)
-        else:
-            abort(404)
-            return redirect(url_for("admin.list_perfis"))
+    if policial:
+        return jsonify({
+            "id": policial.id,
+            "admin": policial.admin,
+            "cidade": policial.cidade,
+            "cargo": policial.cargo,
+            "nome_completo": policial.pessoa.nome,
+            "cpf": policial.cpf,
+            "data_nascimento": policial.pessoa.data_nascimento,
+            "sexo": policial.pessoa.sexo
+        })
+
+    abort(404)
 
 
-@admin_bp.route('/upd_estados' , methods=['GET','PATCH'])
+@admin_bp.route('/upd_estados', methods=['GET', 'PATCH'])
 @admin_required
 def upd_parametros():
-
     if request.method == 'PATCH':
-        dados = request.get_json()
-        #dados["categoria"] = request.form.get("categoria")
-        #dados["nome"] = request.form.get("nome_item")
-        if dados["categoria"] == "cargo":
-            #posicao = request.form.get("posicao")
+        dados = request.get_json() or {}
+        categoria = dados.get("categoria")
+
+        if categoria == "cargo":
             dados["posicao"] = int(dados.get("posicao")) if dados.get("posicao") else None
             total = 2
         else:
             total = 1
+
         enviado = se.atualizar_parametros(dados, total)
-        if enviado:
-            sucesso = True
-        else:
-            sucesso = False
+        sucesso = bool(enviado)
         return jsonify({"sucesso": sucesso})
-        #return redirect(url_for("admin.upd_parametros"))
+
     tipos_crime_db = cb.listar(Tipo)
     status_db = cb.listar(Estado)
     cargos_db = cb.listar(Cargo)
 
     return jsonify({
-        "tipos_crime": [{x.id,x.nome} for x in tipos_crime_db],
-        "lista_status": [{x.id,x.nome} for x in status_db],
-        "cargos": [{x.id,x.nome} for x in cargos_db]
+        "tipos_crime": [{"id": x.id, "nome": x.nome} for x in tipos_crime_db],
+        "lista_status": [{"id": x.id, "nome": x.nome} for x in status_db],
+        "cargos": [{"id": x.id, "nome": x.nome, "posicao": x.posicao} for x in cargos_db]
     })
     #return render_template("editar_parametros.html", tipos_crime=tipos_crime_db, lista_status=status_db,cargos=cargos_db)
