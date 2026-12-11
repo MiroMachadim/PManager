@@ -3,6 +3,8 @@ from flask_login import current_user, login_required
 from service.list_service import pedir_ocorrencias
 from service.sender_service import atualizar_ocorrencia
 import reposit.busca_banco as be
+from model.Tipo import Tipo
+from model.Estado import Estado
 
 update_bp = Blueprint('update', __name__, url_prefix='/api')
 
@@ -20,15 +22,18 @@ def upd_ocorrencia(id):
 
     if request.method == 'PUT':
 
-        dados = request.get_json()
-        dados["id"] = id
-        #dados["estado_id"] = request.form.get("status")
-        #dados["cidade"] = request.form.get("cidade")
-        #dados["tipo_id"] = request.form.get("tipo_crime")
-        #dados["cpf_vitima"] = request.form.get("cpf_vitima")
-        #dados["conteudo"] = request.form.get("descricao")
-        #dados["updated_by"] = current_user.id
+        dados_json = request.get_json()
+        dados = {
+            "id": id,
+            "estado_id": dados_json.get("status"),
+            "cidade": dados_json.get("cidade"),
+            "tipo_id": dados_json.get("tipo_crime"),
+            "cpf_vitima": dados_json.get("cpf_vitima"),
+            "conteudo": dados_json.get("conteudo"),
+            "updated_by": current_user.id
+        }
         atualizar_ocorrencia(dados)
+
         #flash('Ocorrência atualizada com sucesso!', 'success')
         return jsonify({
             "sucess": True
@@ -36,12 +41,23 @@ def upd_ocorrencia(id):
         #return redirect(url_for('lista.list_ocorrencia'))
 
     return jsonify({
-        "ocorrencia": ocorrencia,
+        "ocorrencia": {
+            "id": ocorrencia.id,
+            "status": ocorrencia.status,
+            "cidade": ocorrencia.cidade,
+            "tipo_crime": ocorrencia.tipo_crime,
+            "cpf_vitima": ocorrencia.cpf_vitima,
+            "conteudo": ocorrencia.conteudo,
+            "created_at": str(ocorrencia.created_at),
+            "updated_at": str(ocorrencia.updated_at) if ocorrencia.updated_at else None,
+            "policial_responsavel": ocorrencia.policial_responsavel,
+            "policial_editor": ocorrencia.policial_editor
+        },
         "tipos": [
-            {x.id,x.nome} for x in be.listar_tipo()
+            {"id": x.id, "nome": x.nome} for x in be.listar_tipo()
         ],
         "status_list": [
-            {x.id,x.nome} for x in be.listar_Estado()
+            {"id": x.id, "nome": x.nome} for x in be.listar_Estado()
         ]
     })
     #return render_template('editar_ocorrencia.html', ocorrencia=ocorrencia, tipos=be.listar_tipo(), status_list=be.listar_Estado())
