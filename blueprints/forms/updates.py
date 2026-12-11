@@ -18,7 +18,6 @@ def upd_ocorrencia(id):
         return jsonify({
             "erro": "id não encontrado"
         }),404
-        #return redirect(url_for('lista.list_ocorrencia'))
 
     if request.method == 'PUT':
 
@@ -34,11 +33,9 @@ def upd_ocorrencia(id):
         }
         atualizar_ocorrencia(dados)
 
-        #flash('Ocorrência atualizada com sucesso!', 'success')
         return jsonify({
             "sucess": True
         })
-        #return redirect(url_for('lista.list_ocorrencia'))
 
     return jsonify({
         "ocorrencia": {
@@ -60,4 +57,3 @@ def upd_ocorrencia(id):
             {"id": x.id, "nome": x.nome} for x in be.listar_Estado()
         ]
     })
-    #return render_template('editar_ocorrencia.html', ocorrencia=ocorrencia, tipos=be.listar_tipo(), status_list=be.listar_Estado())

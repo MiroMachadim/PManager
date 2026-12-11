@@ -10,16 +10,6 @@ from model.Zona import Zona
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/api/admin')
 
-#@admin_bp.route('/')
-#@admin_required
-#def homepage():
-#    return render_template("home_admin.html")
-
-#@admin_bp.route('/hub_admin')
-#@admin_required
-#def hub_admin():
-#    return render_template("ver_opcoes_admin.html")
-
 @admin_bp.route('/cad_policial', methods=['GET','POST'])
 @admin_required
 def cad_policial():
@@ -27,14 +17,14 @@ def cad_policial():
         dados = request.get_json()
         dados_oficial = dict()
         dados_pessoa = dict()
-        dados_pessoa["nome"] = dados["nome_completo"]#request.form.get('nome_completo')
-        dados_pessoa["cpf"] = dados["cpf"]#request.form.get('cpf')
-        dados_pessoa["data_nascimento"] = dados["data_nascimento"]#request.form.get('data_nascimento')
-        dados_pessoa["sexo"] = dados["sexo"]#request.form.get('sexo')
-        dados_oficial["cpf"] = dados["cpf"]#request.form.get('cpf')
-        dados_oficial["cargo"] = dados["cargo"]#request.form.get('cargo')
-        dados_oficial["cidade"] = dados["cidade"]#request.form.get('cidade')
-        dados_oficial["senha"] = dados["senha_provisoria"]#request.form.get('senha_provisoria')
+        dados_pessoa["nome"] = dados["nome_completo"]
+        dados_pessoa["cpf"] = dados["cpf"]
+        dados_pessoa["data_nascimento"] = dados["data_nascimento"]
+        dados_pessoa["sexo"] = dados["sexo"]
+        dados_oficial["cpf"] = dados["cpf"]
+        dados_oficial["cargo"] = dados["cargo"]
+        dados_oficial["cidade"] = dados["cidade"]
+        dados_oficial["senha"] = dados["senha_provisoria"]
         se.enviar_pessoa(dados_pessoa)
         sucesso = su.cadastro_oficial(dados_oficial)
         return jsonify({"sucesso": sucesso})
@@ -47,12 +37,6 @@ def cad_policial():
             {"id": x.id, "nome": x.nome} for x in cb.listar(Zona)
         ]
     })
-    #return render_template(
-    #"cadastrar_policial.html",
-    #    cargos=cb.listar(Cargo),
-    #    cidades=cb.listar(Zona),
-    #    erro=None,
-    #)
 
 @admin_bp.route('/list_perfis', methods=['GET'])
 @admin_required
@@ -75,7 +59,6 @@ def list_perfis():
             for x in policiais
         ]
     })
-    #return render_template("listar_perfis.html", policiais=policiais)
 
 @admin_bp.route('/upd_policial/<int:id>', methods=['GET', 'PUT'])
 @admin_required
@@ -129,4 +112,3 @@ def upd_parametros():
         "lista_status": [{"id": x.id, "nome": x.nome} for x in status_db],
         "cargos": [{"id": x.id, "nome": x.nome, "posicao": x.posicao} for x in cargos_db]
     })
-    #return render_template("editar_parametros.html", tipos_crime=tipos_crime_db, lista_status=status_db,cargos=cargos_db)

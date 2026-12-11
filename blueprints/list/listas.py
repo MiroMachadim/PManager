@@ -57,4 +57,3 @@ def list_fichas():
 
 
 
-    #return render_template('listar_ficha_criminal.html', individuos=fichas)

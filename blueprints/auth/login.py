@@ -6,7 +6,6 @@ login_bp = Blueprint('login', __name__)
 
 @login_bp.route('/api/login', methods=['POST'])
 def login():
-    #dados: cpf, senha
    dados = request.get_json()
    user = su.login_service(dados)
    if user:
@@ -25,14 +24,8 @@ def login():
               }
           }
       )
-      #if user.admin:
-           #return redirect(url_for('admin.homepage'))
-      #else:
-           #return redirect(url_for("hub.homepage"))
    else:
-       #flash("cpf ou senha inválida!", 'danger')
        return jsonify({"erro": "credenciais invalidas"}), 401
-       #return redirect(url_for("login.login"))
 
 @login_bp.route('/api//logout', methods=["POST"])
 def logout():

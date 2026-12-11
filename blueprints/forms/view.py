@@ -30,4 +30,3 @@ def ficha(cpf):
             } for x in boletins
         ]
     })
-    #return render_template("ficha_criminal.html", pessoa=pessoa, ocorrencias=boletins)
