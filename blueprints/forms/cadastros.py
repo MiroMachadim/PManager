@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, url_for, redirect, flash,
 from flask_login import current_user, login_required
 import service.sender_service as sender
 import reposit.busca_banco as be
+from service.user_service import adquirir_cpf
 
 cadastro_bp = Blueprint('cadastro', __name__, url_prefix='/api')
 
@@ -17,10 +18,16 @@ def cad_ocorrencia():
 
         if enviado:
             bo_id = enviado
-            suspeito = dados.get("suspeito")
+            suspeitos = dados.get("suspeitos") or []
             aviso = "Enviado"
-            if suspeito:
-                if sender.inserir_suspeito(suspeito,bo_id):
+            if suspeitos:
+                todos_inseridos = True
+                for cpf_suspeito in suspeitos:
+                    cpf_limpo = adquirir_cpf(cpf_suspeito)
+                    if not sender.inserir_suspeito(cpf_limpo, bo_id):
+                        todos_inseridos = False
+
+                if todos_inseridos:
                     aviso = "enviado com sucesso"
                 else:
                     aviso = "Aviso: Culpado não enviado"
@@ -28,8 +35,6 @@ def cad_ocorrencia():
         else:
             return jsonify({"sucess": False})
 
-    print(be.listar_tipo())
-    print(be.listar_Estado())
     return jsonify({
         "tipos": [
             {"id": x.id, "nome": x.nome} for x in be.listar_tipo()
