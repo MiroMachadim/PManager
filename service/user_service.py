@@ -80,6 +80,7 @@ def atualizar_oficial(dados: dict):
         flash("Perfil atualizado com sucesso", "success")
     else:
         flash("Algo deu errado, tente novamente", "error")
+    return status
 
     return redirect(request.referrer or url_for("admin.list_perfis"))
 

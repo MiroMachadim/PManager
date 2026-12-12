@@ -35,8 +35,8 @@ def listar_Estado():
 def OcorrenciaFicha(cpf):
     ocorrencias = db.session.scalars(
         db.select(Bo)
-        .outerjoin(Ficha, Ficha.bo_id == Bo.id)
-        .where(or_(Bo.cpf_vitima == cpf, Ficha.cpf == cpf))
+        .join(Ficha, Ficha.bo_id == Bo.id)
+        .where(Ficha.cpf == cpf)
         .order_by(Bo.created_at.desc())
     ).all()
     return ocorrencias

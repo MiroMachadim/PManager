@@ -48,7 +48,9 @@ def converter_data(data: str):
         raise ValueError(f"Data inválida: '{data}'. Formato esperado: AAAA-MM-DD")
 
 
-def cadastrar_ocorrencia(dados: dict):
+def cadastrar_ocorrencia(dadosupd: dict):
+    dados = dadosupd.copy()
+    dados.pop("suspeitos")
     dados["created_at"] = setar_data()
     cpf = dados.get("cpf")
     cpf_bruto = adquirir_cpf(cpf)
